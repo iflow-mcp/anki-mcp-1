@@ -1,8 +1,8 @@
 {
-  "name": "anki-mcp",
+  "name": "@iflow-mcp/anki-mcp",
   "version": "0.1.0",
   "description": "A server to integrate with Anki via the AnkiConnect   plugin ",
-  "private": true,
+
   "type": "module",
   "bin": {
     "anki-mcp": "./build/client.js"

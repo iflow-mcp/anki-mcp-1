@@ -7,24 +7,24 @@
  * @returns A cleaned string with basic formatting preserved.
  */
 export function cleanWithRegex(htmlString) {
-    return htmlString
+    return (htmlString
         // Remove style tags and their content
-        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
         // Replace divs with newlines
-        .replace(/<div[^>]*>/g, '\n')
+        .replace(/<div[^>]*>/g, "\n")
         // Remove all HTML tags
-        .replace(/<[^>]+>/g, ' ')
+        .replace(/<[^>]+>/g, " ")
         // Remove anki play tags
-        .replace(/\[anki:play:[^\]]+\]/g, '')
+        .replace(/\[anki:play:[^\]]+\]/g, "")
         // Convert HTML entities
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
         .replace(/&quot;/g, '"')
         // Clean up whitespace but preserve newlines
-        .split('\n')
-        .map(line => line.trim())
-        .filter(line => line.length > 0)
-        .join('\n');
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .join("\n"));
 }

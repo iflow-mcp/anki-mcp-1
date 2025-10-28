@@ -24,7 +24,7 @@ async function findCardsAndOrder(client, ankiQuery) {
         cardId: card.cardId,
         question: cleanWithRegex(card.question),
         answer: cleanWithRegex(card.answer),
-        due: card.due
+        due: card.due,
     }));
     const sortedCards = mappedCards.sort((a, b) => a.due - b.due);
     console.error(`[MCP Anki Client] findCardsAndOrder: Returning ${sortedCards.length} cards, sorted by due date.`);
